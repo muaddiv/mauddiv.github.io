@@ -4,34 +4,40 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%';
 const FINAL = 'Khitab';
 
+// Seed with random chars so "Khitab" is NEVER shown before the scramble resolves it.
+// The curtain covers the hero on load, so these random chars are hidden anyway.
+function randomChars(len: number) {
+  return Array.from({ length: len }, () =>
+    CHARS[Math.floor(Math.random() * CHARS.length)]
+  ).join('');
+}
+
 export default function Hero() {
   const prefersReduced = useReducedMotion();
 
-  // Drive the scramble entirely through React state so React never
-  // clobbers the text content during reconciliation.
-  const [nameText, setNameText] = useState('');   // '' = invisible (opacity 0)
-  const [visible,  setVisible]  = useState(false);
+  // Initialise to random chars — no opacity trick needed, curtain handles visibility.
+  const [nameText, setNameText] = useState(() =>
+    prefersReduced ? FINAL : randomChars(FINAL.length)
+  );
 
   useEffect(() => {
     if (prefersReduced) {
       setNameText(FINAL);
-      setVisible(true);
       return;
     }
 
     let intervalId: ReturnType<typeof setInterval>;
 
+    // Fire AFTER the curtain has fully cleared the bottom (~2100 ms).
     const timeoutId = setTimeout(() => {
-      setVisible(true); // snap name into view showing random chars immediately
-
       let frame = 0;
-      const totalFrames = Math.round(1600 / 40); // 40 frames @ 40ms
+      const totalFrames = Math.round(1600 / 40); // 40 frames @ 40 ms = 1.6 s
 
       intervalId = setInterval(() => {
         let display = '';
         for (let i = 0; i < FINAL.length; i++) {
-          const progress  = frame / totalFrames;
-          const revealAt  = i / FINAL.length;
+          const progress = frame / totalFrames;
+          const revealAt = i / FINAL.length;
           display += progress > revealAt + 0.1
             ? FINAL[i]
             : CHARS[Math.floor(Math.random() * CHARS.length)];
@@ -43,7 +49,7 @@ export default function Hero() {
           clearInterval(intervalId);
         }
       }, 40);
-    }, 2000); // after curtain fully clears (~2100ms)
+    }, 2000);
 
     return () => {
       clearTimeout(timeoutId);
@@ -70,11 +76,9 @@ export default function Hero() {
 
       {/* Giant name */}
       <h1 className="hero-name">
-        {/* Khitab — scramble is the reveal, no clip-path wipe */}
+        {/* Khitab — starts as random chars, scrambles to correct word */}
         <span className="line">
-          <span style={{ opacity: visible ? 1 : 0 }}>
-            {nameText || FINAL}
-          </span>
+          <span>{nameText}</span>
         </span>
         {/* Anand — clip-path wipe */}
         <span className="line">
