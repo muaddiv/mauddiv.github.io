@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%';
 const FINAL = 'Khitab';
 
-// Seed with random chars so "Khitab" is NEVER shown before the scramble resolves it.
-// The curtain covers the hero on load, so these random chars are hidden anyway.
 function randomChars(len: number) {
   return Array.from({ length: len }, () =>
     CHARS[Math.floor(Math.random() * CHARS.length)]
@@ -13,25 +10,19 @@ function randomChars(len: number) {
 }
 
 export default function Hero() {
-  const prefersReduced = useReducedMotion();
-
-  // Initialise to random chars — no opacity trick needed, curtain handles visibility.
-  const [nameText, setNameText] = useState(() =>
-    prefersReduced ? FINAL : randomChars(FINAL.length)
-  );
+  // Always start with random chars — "Khitab" is NEVER shown statically on load.
+  // The curtain covers the hero initially, so random chars are hidden anyway.
+  const [nameText, setNameText] = useState(() => randomChars(FINAL.length));
 
   useEffect(() => {
-    if (prefersReduced) {
-      setNameText(FINAL);
-      return;
-    }
-
     let intervalId: ReturnType<typeof setInterval>;
 
-    // Fire AFTER the curtain has fully cleared the bottom (~2100 ms).
+    // Start scramble at exactly 800ms — the same moment the curtain begins lifting
+    // (see App.tsx). By the time the bottom-aligned name scrolls into view (~900ms),
+    // the chars are already cycling. Duration 2000ms resolves all letters by ~2800ms.
     const timeoutId = setTimeout(() => {
       let frame = 0;
-      const totalFrames = Math.round(1600 / 40); // 40 frames @ 40 ms = 1.6 s
+      const totalFrames = Math.round(2000 / 40); // 50 frames @ 40ms
 
       intervalId = setInterval(() => {
         let display = '';
@@ -49,13 +40,13 @@ export default function Hero() {
           clearInterval(intervalId);
         }
       }, 40);
-    }, 2000);
+    }, 800); // matches curtain lift delay in App.tsx
 
     return () => {
       clearTimeout(timeoutId);
       clearInterval(intervalId);
     };
-  }, [prefersReduced]);
+  }, []);
 
   return (
     <section
@@ -76,7 +67,7 @@ export default function Hero() {
 
       {/* Giant name */}
       <h1 className="hero-name">
-        {/* Khitab — starts as random chars, scrambles to correct word */}
+        {/* Khitab — random chars on mount, scrambles to correct word */}
         <span className="line">
           <span>{nameText}</span>
         </span>
