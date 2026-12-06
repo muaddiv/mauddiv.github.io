@@ -18,7 +18,7 @@ const PROJECTS: ProjectEntry[] = [
     description:
       'A high-performance reading application built with Next.js and Tailwind CSS. Features liquid-smooth transitions and modular component architecture.',
     technologies: ['Next.js', 'Tailwind', 'TypeScript'],
-    githubUrl: 'https://github.com/Khitab90',
+    githubUrl: 'https://github.com/mauddiv',
   },
   {
     id: 'shoppinglist',
@@ -27,7 +27,7 @@ const PROJECTS: ProjectEntry[] = [
     description:
       'Full-stack MERN application for modern inventory management. Implements complex data relationships, RESTful APIs, and real-time updates.',
     technologies: ['MERN', 'MongoDB', 'Express'],
-    githubUrl: 'https://github.com/Khitab90/mern_shoppinglist',
+    githubUrl: 'https://github.com/mauddiv/mern_shoppinglist',
   },
 ];
 
