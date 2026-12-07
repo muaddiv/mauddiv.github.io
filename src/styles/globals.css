@@ -6,10 +6,10 @@
   --bg2:     #111110;
   --surface: #131211;
   --text:    #EDE9E0;
-  --muted:   #777;
-  --dim:     #444;
+  --muted:   #A9A397;
+  --dim:     #7D776D;
   --accent:  #C4A470;
-  --border:  rgba(237,233,224,0.08);
+  --border:  rgba(237,233,224,0.12);
   --f-disp:  'Marcellus', Optima, 'Palatino Linotype', Georgia, serif;
   --f-body:  'Mulish', ui-sans-serif, system-ui, sans-serif;
   --f-mono:  'Space Mono', monospace;
@@ -213,11 +213,6 @@ nav {
   margin-bottom: 44px;
   opacity: 0;
   animation: fadeU .9s ease .2s forwards;
-}
-.hero-name em {
-  font-style: normal;
-  font-weight: 300;
-  display: block;
 }
 .hero-bottom {
   display: flex;
@@ -458,7 +453,7 @@ nav {
   .section { grid-template-columns: 1fr; gap: 20px; padding: 60px 24px; }
   .section::before { left: 24px; right: 24px; } /* mobile padding matches section padding */
   #hero { padding: 40px 24px 60px; }
-  .hero-name { font-size: clamp(56px, 18vw, 100px); }
+  .hero-name { font-size: clamp(36px, 11vw, 100px); }
   .timeline-item { grid-template-columns: 1fr; gap: 8px; }
   .proj-item { grid-template-columns: 1fr; gap: 8px; }
   .proj-year { display: none; }

@@ -25,7 +25,7 @@ export default function Contact() {
         <div className="contact-socials" data-fade style={{ transitionDelay: '.24s' }}>
           <a href="https://linkedin.com/in/khitabanand" target="_blank" rel="noopener noreferrer" className="social-link">LinkedIn</a>
           <a href="https://github.com/mauddiv" target="_blank" rel="noopener noreferrer" className="social-link">GitHub</a>
-          <a href="https://drive.google.com/file/d/1AENobz5uhY6YvcO6Na_HpOLDhoqkKKnV/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="social-link">Resume</a>
+          <a href="https://drive.google.com/file/d/1cT1mZlp8lY-A72D0DmyJzpquNj83zjY1/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="social-link">Resume</a>
         </div>
       </div>
     </div>

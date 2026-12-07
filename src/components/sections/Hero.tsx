@@ -2,7 +2,7 @@ export default function Hero() {
   return (
     <section id="hero" aria-label="Hero section">
       <h1 className="hero-name">
-        Khitab<em>Anand</em>
+        Khitab Anand
       </h1>
       <p className="hero-desc">
         Software Engineer with 3+ years building responsive, accessible interfaces
