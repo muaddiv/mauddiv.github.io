@@ -27,9 +27,9 @@ export default function Certification() {
               className="cert-item"
               style={{
                 display: 'grid',
-                gridTemplateColumns: '120px 1fr',
-                gap: '20px',
-                padding: '32px 0',
+                gridTemplateColumns: '7.5rem 1fr',
+                gap: '1.25rem',
+                padding: '2rem 0',
                 alignItems: 'baseline',
               }}
             >
@@ -37,7 +37,7 @@ export default function Certification() {
               <div>
                 <div className="tl-company">{c.name}</div>
                 <div className="tl-role">{c.issuer}</div>
-                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>
+                <p style={{ fontSize: '0.8125rem', color: 'var(--muted)', lineHeight: 1.6 }}>
                   {c.description}
                 </p>
               </div>
