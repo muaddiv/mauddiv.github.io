@@ -1,11 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Sun, Moon } from 'lucide-react';
+import { SOCIAL_LINKS, linkProps } from './socialLinks';
 
-const NAV_LINKS = [
-  { href: '#exp-section',  label: 'Work'     },
-  { href: '#proj-section', label: 'Projects' },
-  { href: '#edu-section',  label: 'Education'},
-];
 
 function getTheme() {
   return document.documentElement.getAttribute('data-theme') ?? 'dark';
@@ -27,16 +23,16 @@ export default function Navbar() {
 
   return (
     <header style={{ position: 'sticky', top: 0, zIndex: 200 }} className="glass-nav">
-      <nav aria-label="Main navigation">
+      <nav aria-label="Contact and profiles">
         <a href="#" className="nav-logo" aria-label="Khitab Anand — back to top">
           Khitab Anand
         </a>
 
         <div className="nav-right">
           <ul className="nav-links" role="list">
-            {NAV_LINKS.map(({ href, label }) => (
-              <li key={href}>
-                <a href={href}>{label}</a>
+            {SOCIAL_LINKS.map(({ href, label }) => (
+              <li key={label}>
+                <a href={href} {...linkProps(href)}>{label}</a>
               </li>
             ))}
           </ul>

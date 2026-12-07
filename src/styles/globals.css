@@ -400,10 +400,8 @@ nav {
 .contact-email:hover { border-color: var(--accent); }
 .contact-socials { display: flex; gap: 32px; }
 .social-link {
-  font-family: var(--f-mono);
+  font-family: var(--f-body);
   font-size: 13px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
   color: var(--muted);
   text-decoration: none;
   transition: color .2s;
