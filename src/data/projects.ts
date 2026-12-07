@@ -2,63 +2,34 @@ import type { ProjectItem } from '../types';
 
 export const projects: ProjectItem[] = [
   {
-    id: 'elibrary',
-    title: 'Interactive E-Library',
+    id: 'tweet-reflection',
+    title: 'tweet-reflection',
     description:
-      'A Next.js web app displaying a list of books and individual book details with dynamic routes, theme toggling, and a clean Tailwind-styled UI.',
-    date: 'Feb 2023',
-    technologies: ['Next.js', 'Tailwind CSS', 'TypeScript'],
-    githubUrl: 'https://github.com/mauddiv',
-    role: 'Front-End Developer',
+      'Full-stack generative AI app that drafts, critiques, and rewrites tweets through a LangGraph draft–critique–revise loop. Each step streams to the UI via a Next.js SSE route, with a live SVG workflow diagram highlighting the active node.',
+    date: '2026',
+    technologies: ['LangGraph', 'Next.js', 'TypeScript', 'Groq LLM'],
+    githubUrl: 'https://github.com/mauddiv/tweet-reflection',
+    liveUrl: 'https://tweet-reflection.vercel.app',
+    role: 'Full Stack Developer',
   },
   {
-    id: 'weather',
-    title: 'Weather App',
+    id: 'rep',
+    title: 'Rep',
     description:
-      'React app that fetches live weather data (temperature, pressure, humidity, visibility) via the OpenWeather API with a dynamic background that changes based on temperature.',
-    date: 'Feb 2023',
-    technologies: ['React', 'OpenWeather API', 'JavaScript'],
-    githubUrl: 'https://github.com/mauddiv',
-    role: 'Front-End Developer',
+      'Mobile app for practicing spoken conversation. Users talk to an AI character via the Gemini Live API (real-time audio over WebSocket) and receive feedback on goal achievement. Skill-based learning path with star mastery, SQLite progress storage, no accounts required.',
+    date: '2026',
+    technologies: ['React Native', 'Expo', 'TypeScript', 'Gemini Live API'],
+    githubUrl: 'https://github.com/mauddiv/conversation-practice-app',
+    role: 'Mobile Developer',
   },
   {
     id: 'shoppinglist',
     title: 'ShoppingList',
     description:
-      'Full-stack MERN web application with RESTful APIs allowing users to create, edit, and delete shopping list items stored in MongoDB.',
-    date: 'May 2020',
+      'Full-stack MERN application with RESTful APIs for creating, editing, and deleting shopping list items stored in MongoDB.',
+    date: '2020',
     technologies: ['MongoDB', 'Express', 'React', 'Node.js'],
     githubUrl: 'https://github.com/mauddiv/mern_shoppinglist',
     role: 'Full Stack Developer',
-  },
-  {
-    id: 'simpleblog',
-    title: 'SimpleBlog',
-    description:
-      'Adaptive Ruby on Rails blog application with full CRUD for posts, plus the ability for users to add and delete comments on each post.',
-    date: 'May 2020',
-    technologies: ['Ruby on Rails', 'SQL'],
-    githubUrl: 'https://github.com/mauddiv/SimpleBlog-with-Rails',
-    role: 'Full Stack Developer',
-  },
-  {
-    id: 'nodeapi',
-    title: 'NodeJS REST API',
-    description:
-      'Pure Node.js REST API (no Express) implementing full CRUD operations on a JSON data store, following the MVC pattern with routers, models, and controllers.',
-    date: 'Oct 2020',
-    technologies: ['Node.js', 'REST API', 'MVC'],
-    githubUrl: 'https://github.com/mauddiv',
-    role: 'Back-End Developer',
-  },
-  {
-    id: 'arborgrill',
-    title: 'The Arbor Grill',
-    description:
-      'C# .NET backend for a campus food-ordering Android app with order placement, cart display, menu APIs, Prometheus monitoring, and an Azure SQL database.',
-    date: 'Mar 2020',
-    technologies: ['C# .NET', 'Azure SQL', 'Prometheus'],
-    githubUrl: 'https://github.com/mauddiv/.NET-API',
-    role: 'Back-End Developer',
   },
 ];

@@ -7,11 +7,7 @@ export default function Contact() {
 
   return (
     <div id="contact-wrap" ref={sectionRef}>
-      {/* Decorative "KA" watermark */}
-      <div className="contact-deco" aria-hidden="true">KA</div>
-
-      <div className="section" style={{ position: 'relative', zIndex: 1, textAlign: 'center', padding: '160px 60px' }}>
-
+      <div className="contact-inner">
         <h2 className="contact-title" data-fade>
           Let's build<br />
           <strong>something great.</strong>
@@ -21,38 +17,16 @@ export default function Contact() {
           href="mailto:kjanand09@gmail.com"
           className="contact-email"
           data-fade
-          style={{ transitionDelay: '.15s', display: 'block' }}
+          style={{ transitionDelay: '.12s' }}
         >
           kjanand09@gmail.com
         </a>
 
-        <div className="contact-socials" data-fade style={{ transitionDelay: '.3s' }}>
-          <a
-            href="https://linkedin.com/in/khitabanand"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-link"
-          >
-            LinkedIn
-          </a>
-          <a
-            href="https://github.com/mauddiv"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-link"
-          >
-            GitHub
-          </a>
-          <a
-            href="https://drive.google.com/file/d/1AENobz5uhY6YvcO6Na_HpOLDhoqkKKnV/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-link"
-          >
-            Resume
-          </a>
+        <div className="contact-socials" data-fade style={{ transitionDelay: '.24s' }}>
+          <a href="https://linkedin.com/in/khitabanand" target="_blank" rel="noopener noreferrer" className="social-link">LinkedIn</a>
+          <a href="https://github.com/mauddiv" target="_blank" rel="noopener noreferrer" className="social-link">GitHub</a>
+          <a href="https://drive.google.com/file/d/1AENobz5uhY6YvcO6Na_HpOLDhoqkKKnV/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="social-link">Resume</a>
         </div>
-
       </div>
     </div>
   );

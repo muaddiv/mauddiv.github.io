@@ -9,7 +9,7 @@ export const experience: ExperienceItem[] = [
     endDate: '2025',
     location: 'Remote',
     bullets: [
-      'Architecting front-end solutions for core retail intelligence. Built scalable micro-frontends with React & TypeScript. 25% reduction in main-thread blocking time.',
+      'Built a React/TypeScript design system of 15+ reusable components across 3 enterprise teams, eliminating 30% of duplicate code and enforcing WCAG 2.1 AA. Migrated legacy REST endpoints to GraphQL, eliminating over-fetching across 5 high-traffic data flows.',
     ],
   },
   {
@@ -20,7 +20,7 @@ export const experience: ExperienceItem[] = [
     endDate: '2023',
     location: 'Remote',
     bullets: [
-      'Enabled country-specific UI across 2 markets (Canada and Mexico) by configuring 20+ CCM feature flags within a shared mono-repo. Increased automated test coverage from 65% to 85%, reducing regression incidents per release.',
+      'Shipped 20+ feature-flagged UI variants in a monorepo for Canada and Mexico market launches. Raised automated test coverage from 65% to 85% with a Mocha/Chai suite, and authored a deployment runbook used to onboard 5+ engineers.',
     ],
   },
 ];

@@ -7,45 +7,28 @@ export default function Experience() {
   useScrollReveal(sectionRef);
 
   return (
-    <div
-      ref={sectionRef}
-      style={{
-        background: 'var(--surface)',
-        borderTop: '1px solid var(--border)',
-        borderBottom: '1px solid var(--border)',
-      }}
-    >
-      <div className="section" id="exp-section">
+    <div ref={sectionRef} id="exp-section">
+      <div className="section">
+        <p className="sec-label">Work</p>
 
-        {/* Heading — stacked label + title, no horizontal rule */}
-        <div className="heading-row">
-          <div style={{ height: 50 }}>
-            <p className="sec-label" data-fade style={{ color: 'rgb(188,99,42)', fontSize: '16px' }}>Work Experience</p>
-            <h2 className="sec-title" data-wipe>Experience</h2>
+        <div>
+          <div className="timeline">
+            {experience.map((item, i) => (
+              <div
+                key={item.id}
+                className="timeline-item"
+                data-fade
+                style={{ transitionDelay: `${i * 0.1}s` }}
+              >
+                <span className="tl-year">{item.startDate} - {item.endDate}</span>
+                <div>
+                  <div className="tl-company">{item.role} · {item.company}</div>
+                  <p className="tl-desc">{item.bullets[0]}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-
-        {/* Experience rows */}
-        <div className="exp-list">
-          {experience.map((item, i) => (
-            <div
-              key={item.id}
-              className="exp-item"
-              data-fade
-              style={{ transitionDelay: `${i * 0.1}s` }}
-            >
-              <span className="exp-period">
-                {item.startDate} – {item.endDate}
-              </span>
-              <div>
-                <div className="exp-company">{item.company}</div>
-                <div className="exp-role">{item.role}</div>
-              </div>
-              <p className="exp-desc">{item.bullets[0]}</p>
-            </div>
-          ))}
-        </div>
-
       </div>
     </div>
   );
