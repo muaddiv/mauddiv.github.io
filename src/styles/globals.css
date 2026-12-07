@@ -106,7 +106,7 @@ nav {
 .theme-toggle {
   background: none;
   border: 1px solid var(--border);
-  color: var(--text);
+  color: var(--muted);
   cursor: pointer;
   width: 34px;
   height: 34px;
@@ -117,7 +117,7 @@ nav {
   align-items: center;
   justify-content: center;
 }
-.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle:hover { border-color: var(--text); color: var(--text); }
 
 .glass-nav {
   background: var(--bg);
@@ -357,7 +357,7 @@ nav {
   text-transform: uppercase;
   padding: 3px 8px;
   border: 1px solid var(--border);
-  color: var(--dim);
+  color: var(--muted);
 }
 .proj-year {
   font-family: var(--f-mono);
